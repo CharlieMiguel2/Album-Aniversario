@@ -1,0 +1,282 @@
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #000000, #1a1a2e);
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    height: 100vh;
+    touch-action: manipulation;
+}
+
+#universo {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Estrellas */
+.estrella {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: brillar 3s infinite alternate;
+}
+
+/* Planetas */
+.planeta {
+    position: absolute;
+    width: 15vmin;
+    height: 15vmin;
+    min-width: 80px;
+    min-height: 80px;
+    border-radius: 50%;
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.2);
+    z-index: 2;
+    animation: rotar 20s linear infinite;
+}
+
+/* Saturno */
+#planeta1 {
+    background: radial-gradient(circle at 30% 30%, #f9d423, #e14fad, #6a45d8);
+    top: -20vmin;
+    left: -20vmin;
+    transform: translate(-50%, -50%);
+}
+
+/* Anillos de Saturno */
+#anillos {
+    position: absolute;
+    width: 25vmin;
+    height: 5vmin;
+    min-width: 120px;
+    min-height: 25px;
+    background: linear-gradient(90deg, rgba(201, 201, 201, 0.3), rgba(255, 255, 255, 0.7), rgba(201, 201, 201, 0.3));
+    border-radius: 50%;
+    top: -20vmin;
+    left: -20vmin;
+    transform: translate(-50%, -50%) rotate(20deg);
+    z-index: 1;
+    opacity: 0.8;
+    animation: rotar-inverso 25s linear infinite;
+}
+
+/* Júpiter */
+#planeta2 {
+    background: radial-gradient(circle at 40% 40%, #e3a857, #c88c42, #9c5e2e);
+    top: -20vmin;
+    right: -20vmin;
+    left: auto;
+    transform: translate(50%, -50%);
+    display: none;
+}
+
+/* Bandas de Júpiter */
+#planeta2::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 0;
+    width: 100%;
+    height: 15%;
+    background: rgba(156, 94, 46, 0.6);
+    border-radius: 50%;
+}
+
+/* Botón */
+#btnEspacial {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #ff00cc, #3333ff);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: clamp(14px, 3vmin, 18px);
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 0, 204, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0;
+    transition: all 0.5s;
+    z-index: 10;
+}
+
+#btnEspacial:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 35px rgba(51, 51, 255, 0.9);
+}
+
+/* Imagen final */
+#imagenFinal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80vmin;
+    height: auto;
+    max-width: 400px;
+    max-height: 520px;
+    aspect-ratio: 400/520;
+    transform: translate(-50%, -50%);
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow: 0 0 50px rgba(255, 255, 255, 0.8);
+    display: none;
+    z-index: 5;
+    transform: scale(0);
+    opacity: 0;
+    animation: aparecer 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+}
+
+/* Corazones */
+.corazon {
+    position: absolute;
+    font-size: clamp(16px, 4vmin, 24px);
+    color: #ff355d;
+    animation: flotar 6s linear infinite;
+    opacity: 0;
+    z-index: 1;
+}
+
+/* Fragmentos */
+.fragmento {
+    position: absolute;
+    width: 2vmin;
+    height: 2vmin;
+    min-width: 10px;
+    min-height: 10px;
+    background: linear-gradient(45deg, #f9d423, #e14fad);
+    border-radius: 50%;
+    opacity: 0;
+    z-index: 3;
+    animation: fragmento-volador 1.5s forwards;
+}
+
+/* Destello de choque */
+.destello {
+    position: absolute;
+    width: 60vmin;
+    height: 60vmin;
+    max-width: 300px;
+    max-height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.8), rgba(255,255,255,0));
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    z-index: 4;
+    animation: destello 0.5s;
+}
+
+/* Animaciones */
+@keyframes brillar {
+    0% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+@keyframes rotar {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes rotar-inverso {
+    from { transform: translate(-50%, -50%) rotate(20deg) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(20deg) rotate(-360deg); }
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes explosion {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+}
+
+@keyframes fragmento-volador {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) rotate(720deg); opacity: 0; }
+}
+
+@keyframes destello {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0.8; }
+    50% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+@keyframes entrar-desde-izquierda {
+    from { top: -20vmin; left: -20vmin; transform: translate(-50%, -50%); }
+    to { top: 35%; left: 50%; transform: translate(-50%, -50%); }
+}
+
+@keyframes entrar-desde-derecha {
+    from { top: -20vmin; right: -20vmin; transform: translate(50%, -50%); }
+    to { top: 35%; right: 50%; transform: translate(50%, -50%); }
+}
+
+@keyframes rebote {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+}
+
+@keyframes aparecer {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    80% {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Media Queries para ajustes específicos */
+@media (max-width: 768px) {
+    .planeta {
+        min-width: 60px;
+        min-height: 60px;
+    }
+    
+    #anillos {
+        min-width: 90px;
+        min-height: 18px;
+    }
+    
+    #btnEspacial {
+        padding: 10px 20px;
+    }
+    
+    #imagenFinal {
+        width: 80vw;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    #planeta1, #planeta2 {
+        min-width: 50px;
+        min-height: 50px;
+    }
+    
+    #anillos {
+        min-width: 70px;
+        min-height: 15px;
+    }
+    
+    .corazon {
+        font-size: 18px;
+    }
+    
+    #btnEspacial {
+        font-size: 12px;
+        padding: 8px 16px;
+    }
+}

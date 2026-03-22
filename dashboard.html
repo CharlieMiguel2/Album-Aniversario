@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <!--! font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <link rel="icon" type="image" href="assets/fotos/icon.png">
+</head>
+
+<body class="dashboard">
+    <div id="particles-js" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0;"></div>
+    <!-- Botón de Hamburguesa -->
+    <button id="sidebarToggle" class="hamburger-button">
+        <i class="ri-menu-4-line"></i>
+    </button>
+    <!-- Botón de cerrar Sesion -->
+
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h1 class="titulo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" color="#ffffff"
+                fill="none">
+                <path
+                    d="M5.18007 15.2964C3.92249 16.0335 0.625213 17.5386 2.63348 19.422C3.6145 20.342 4.7071 21 6.08077 21H13.9192C15.2929 21 16.3855 20.342 17.3665 19.422C19.3748 17.5386 16.0775 16.0335 14.8199 15.2964C11.8709 13.5679 8.12906 13.5679 5.18007 15.2964Z"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path
+                    d="M14 7C14 9.20914 12.2091 11 10 11C7.79086 11 6 9.20914 6 7C6 4.79086 7.79086 3 10 3C12.2091 3 14 4.79086 14 7Z"
+                    stroke="currentColor" stroke-width="1.5" />
+                <path
+                    d="M16.7612 3.27615C17.5657 2.81923 18.2679 3.00336 18.6897 3.29667C18.8626 3.41693 18.9491 3.47706 19 3.47706C19.0509 3.47706 19.1374 3.41693 19.3103 3.29667C19.7321 3.00336 20.4343 2.81923 21.2388 3.27615C22.2946 3.87582 22.5335 5.85413 20.0981 7.52315C19.6343 7.84105 19.4024 8 19 8C18.5976 8 18.3657 7.84105 17.9019 7.52315C15.4665 5.85413 15.7054 3.87582 16.7612 3.27615Z"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg> Ashley
+        </h1>
+        <nav id="nav">
+            <ul>
+                <li><a href="#inicio" class="active">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                            color="#ffffff" fill="none">
+                            <path
+                                d="M15.0002 17C14.2007 17.6224 13.1504 18 12.0002 18C10.8499 18 9.79971 17.6224 9.00018 17"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            <path
+                                d="M2.35157 13.2135C1.99855 10.9162 1.82204 9.76763 2.25635 8.74938C2.69065 7.73112 3.65421 7.03443 5.58132 5.64106L7.02117 4.6C9.41847 2.86667 10.6171 2 12.0002 2C13.3832 2 14.5819 2.86667 16.9792 4.6L18.419 5.64106C20.3462 7.03443 21.3097 7.73112 21.744 8.74938C22.1783 9.76763 22.0018 10.9162 21.6488 13.2135L21.3478 15.1724C20.8473 18.4289 20.5971 20.0572 19.4292 21.0286C18.2613 22 16.5538 22 13.139 22H10.8614C7.44652 22 5.73909 22 4.57118 21.0286C3.40327 20.0572 3.15305 18.4289 2.65261 15.1724L2.35157 13.2135Z"
+                                stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                        </svg> Inicio</a>
+                </li>
+
+
+                <li><a href="#mensajes">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                            color="#ffffff" fill="none">
+                            <path d="M8.5 14.5H15.5M8.5 9.5H12" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M14.1706 20.8905C18.3536 20.6125 21.6856 17.2332 21.9598 12.9909C22.0134 12.1607 22.0134 11.3009 21.9598 10.4707C21.6856 6.22838 18.3536 2.84913 14.1706 2.57107C12.7435 2.47621 11.2536 2.47641 9.8294 2.57107C5.64639 2.84913 2.31441 6.22838 2.04024 10.4707C1.98659 11.3009 1.98659 12.1607 2.04024 12.9909C2.1401 14.536 2.82343 15.9666 3.62791 17.1746C4.09501 18.0203 3.78674 19.0758 3.30021 19.9978C2.94941 20.6626 2.77401 20.995 2.91484 21.2351C3.05568 21.4752 3.37026 21.4829 3.99943 21.4982C5.24367 21.5285 6.08268 21.1757 6.74868 20.6846C7.1264 20.4061 7.31527 20.2668 7.44544 20.2508C7.5756 20.2348 7.83177 20.3403 8.34401 20.5513C8.8044 20.7409 9.33896 20.8579 9.8294 20.8905C11.2536 20.9852 12.7435 20.9854 14.1706 20.8905Z"
+                                stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                        </svg> Mensajitos</a>
+                </li>
+
+                <li><a href="#fotos" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                            color="#ffffff" fill="none">
+                            <path
+                                d="M2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12Z"
+                                stroke="currentColor" stroke-width="1.5" />
+                            <path
+                                d="M2.5 17L6.16326 13.3367C6.87803 12.622 7.93541 12.622 8.65018 13.3367L13.3367 18.0233C14.0515 18.738 15.1089 18.738 15.8236 18.0233L18.0233 15.8236C18.738 15.1089 18.738 14.0515 18.0233 13.3367L21.5 9.85999"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            <path
+                                d="M14 10C14 11.1046 13.1046 12 12 12C10.8954 12 10 11.1046 10 10C10 8.89543 10.8954 8 12 8C13.1046 8 14 8.89543 14 10Z"
+                                stroke="currentColor" stroke-width="1.5" />
+                        </svg>Fotos</a>
+                </li>
+
+                <li><a href="#videos" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                            color="#ffffff" fill="none">
+                            <path
+                                d="M17 6C19.3456 6 20.0184 6 20.8263 6.61994C21.0343 6.77954 21.2205 6.96572 21.3801 7.17372C22 7.98164 22 9.15442 22 11.5V16C22 18.8284 22 20.2426 21.1213 21.1213C20.2426 22 18.8284 22 16 22H8C5.17157 22 3.75736 22 2.87868 21.1213C2 20.2426 2 18.8284 2 16V11.5C2 9.15442 2 7.98164 2.61994 7.17372C2.77954 6.96572 2.96572 6.77954 3.17372 6.61994C3.98164 6 4.65442 6 7 6"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                            <path
+                                d="M17 7L16.1142 4.78543C15.732 3.82996 15.3994 2.7461 14.4166 2.25955C13.8924 2 13.2616 2 12 2C10.7384 2 10.1076 2 9.58335 2.25955C8.6006 2.7461 8.26801 3.82996 7.88583 4.78543L7 7"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path
+                                d="M15.5 14C15.5 15.933 13.933 17.5 12 17.5C10.067 17.5 8.5 15.933 8.5 14C8.5 12.067 10.067 10.5 12 10.5C13.933 10.5 15.5 12.067 15.5 14Z"
+                                stroke="currentColor" stroke-width="1.5" />
+                            <path d="M11.9998 6H12.0088" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>Videos</a>
+                </li>
+
+                <li><a href="#musicas" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                            color="#ffffff" fill="none">
+                            <path
+                                d="M7 9.5C7 10.8807 5.88071 12 4.5 12C3.11929 12 2 10.8807 2 9.5C2 8.11929 3.11929 7 4.5 7C5.88071 7 7 8.11929 7 9.5ZM7 9.5V2C7.33333 2.5 7.6 4.6 10 5"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <circle cx="10.5" cy="19.5" r="2.5" stroke="currentColor" stroke-width="1.5" />
+                            <circle cx="20" cy="18" r="2" stroke="currentColor" stroke-width="1.5" />
+                            <path
+                                d="M13 19.5L13 11C13 10.09 13 9.63502 13.2466 9.35248C13.4932 9.06993 13.9938 9.00163 14.9949 8.86504C18.0085 8.45385 20.2013 7.19797 21.3696 6.42937C21.6498 6.24509 21.7898 6.15295 21.8949 6.20961C22 6.26627 22 6.43179 22 6.76283V17.9259"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M13 13C17.8 13 21 10.6667 22 10" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg> Musicas</a>
+                </li>
+
+                <li><a href="#sorpresas">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24"
+                            color="#ffffff" fill="none">
+                            <path
+                                d="M4 11V15C4 18.2998 4 19.9497 5.02513 20.9749C6.05025 22 7.70017 22 11 22H13C16.2998 22 17.9497 22 18.9749 20.9749C20 19.9497 20 18.2998 20 15V11"
+                                stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path
+                                d="M3 9C3 8.25231 3 7.87846 3.20096 7.6C3.33261 7.41758 3.52197 7.26609 3.75 7.16077C4.09808 7 4.56538 7 5.5 7H18.5C19.4346 7 19.9019 7 20.25 7.16077C20.478 7.26609 20.6674 7.41758 20.799 7.6C21 7.87846 21 8.25231 21 9C21 9.74769 21 10.1215 20.799 10.4C20.6674 10.5824 20.478 10.7339 20.25 10.8392C19.9019 11 19.4346 11 18.5 11H5.5C4.56538 11 4.09808 11 3.75 10.8392C3.52197 10.7339 3.33261 10.5824 3.20096 10.4C3 10.1215 3 9.74769 3 9Z"
+                                stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                            <path
+                                d="M6 3.78571C6 2.79949 6.79949 2 7.78571 2H8.14286C10.2731 2 12 3.7269 12 5.85714V7H9.21429C7.43908 7 6 5.56091 6 3.78571Z"
+                                stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                            <path
+                                d="M18 3.78571C18 2.79949 17.2005 2 16.2143 2H15.8571C13.7269 2 12 3.7269 12 5.85714V7H14.7857C16.5609 7 18 5.56091 18 3.78571Z"
+                                stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                            <path d="M12 11L12 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg> Sorprise</a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+
+    <main>
+        <button id="logoutButton" title="Cerra Sesion">
+            <i class="ri-logout-circle-line"></i>
+        </button>
+
+        <section id="inicio" class="content-section active">
+            <h2 class="ppp">¡Bienvenida Mi Amor!</h2>
+            <p id="daysCount" class="ppp"></p>  <br>
+            <h2 class="ppp">Nuestros Primeros Recuerdos:</h2>
+
+
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img data-src="assets/fotos/8.webp" alt="Descripción de la foto 1" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="gallery-description">
+                        <p>Nuestra primera foto ❤️</p>
+                    </div>
+                </div>
+
+
+                <div class="gallery-item">
+                    <img data-src="assets/fotos/12.webp" alt="Descripción de la foto 2" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="gallery-description">
+                        <p>Cuando eiden me asusto</p>
+                    </div>
+                </div>
+
+
+                <div class="gallery-item">
+                    <img data-src="assets/fotos/11.webp" alt="Descripción de la foto 3" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="gallery-description">
+                        <p>La primera vez que me<br>escape para verla</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img data-src="assets/fotos/9.webp" alt="Descripción de la foto 1" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="gallery-description">
+                        <p>Posando juntos</p>
+                    </div>
+                </div>
+        </section>
+
+        </section>
+
+        <section id="mensajes" class="content-section">
+            <h2>Mensaje Especial del Día</h2>
+            <div class="mensaje-container">
+                <p id="mensaje-texto">hoalaa</p>
+                <button id="nuevo-mensaje-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" color="#ffffff"
+                        fill="none">
+                        <path
+                            d="M12.5 2.01175C12.3344 2.00395 12.1677 2 12 2C6.47778 2 2 6.28357 2 11.5667C2 14.1051 3.03333 16.4115 4.71889 18.1231C5.09 18.5 5.33778 19.0148 5.23778 19.5448C5.07275 20.4112 4.69874 21.2194 4.15111 21.893C5.59195 22.161 7.09014 21.9197 8.37499 21.2364C8.82918 20.9949 9.05627 20.8741 9.21653 20.8496C9.37678 20.8251 9.60633 20.8682 10.0654 20.9545C10.7032 21.0742 11.3507 21.1343 12 21.1334C17.5222 21.1334 22 16.8499 22 11.5667C22 11.3765 21.9942 11.1875 21.9827 11"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M15 5.5H22M18.5 2L18.5 9" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M11.9955 12H12.0045M15.991 12H16M8 12H8.00897" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg> Nuevo Mensaje</button>
+            </div>
+        </section>
+
+        <section id="fotos" class="content-section">
+            <h2 class="ppp">Nuestras Fotos</h2>
+            <p class="ppp">Explora nuestros momentos especiales capturados en imágenes.</p>
+
+            <div class="collage-container">
+                <div class="collage-item">
+                    <img data-src="assets/fotos/1.webp" alt="Descripción de la foto 1" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/2.webp" alt="Descripción de la foto 2" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/3.webp" alt="Descripción de la foto 3" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/4.webp" alt="Descripción de la foto 4" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/5.webp" alt="Descripción de la foto 5" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/6.webp" alt="Descripción de la foto 6" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/7.webp" alt="Descripción de la foto 7" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/8.webp" alt="Descripción de la foto 8" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/9.webp" alt="Descripción de la foto 9" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/10.webp" alt="Descripción de la foto 10" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/11.webp" alt="Descripción de la foto 11" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/12.webp" alt="Descripción de la foto 12" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/13.webp" alt="Descripción de la foto 13" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/14.webp" alt="Descripción de la foto 14" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/15.webp" alt="Descripción de la foto 15" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/16.webp" alt="Descripción de la foto 16" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/17.webp" alt="Descripción de la foto 17" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img src="assets/fotos/18.webp" alt="Descripción de la foto 18">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/19.webp" alt="Descripción de la foto 19" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/20.webp" alt="Descripción de la foto 20"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/21.webp" alt="Descripción de la foto 21"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/22.webp" alt="Descripción de la foto 22"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/23.webp" alt="Descripción de la foto 23"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/24.webp" alt="Descripción de la foto 24"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/25.webp" alt="Descripción de la foto 25"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/26.webp" alt="Descripción de la foto 26"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/27.webp" alt="Descripción de la foto 27"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/28.webp" alt="Descripción de la foto 28"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/29.webp" alt="Descripción de la foto 29"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/30.webp" alt="Descripción de la foto 30"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/31.webp" alt="Descripción de la foto 31"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/32.webp" alt="Descripción de la foto 32"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/33.webp" alt="Descripción de la foto 33"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/34.webp" alt="Descripción de la foto 34" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/35.webp" alt="Descripción de la foto 35" class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/36.webp" alt="Descripción de la foto 36"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/37.webp" alt="Descripción de la foto 37"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/38.webp" alt="Descripción de la foto 38"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/39.webp" alt="Descripción de la foto 39"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/40.webp" alt="Descripción de la foto 40"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/41.webp" alt="Descripción de la foto 41"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/42.webp" alt="Descripción de la foto 42"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/43.webp" alt="Descripción de la foto 43"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/44.webp" alt="Descripción de la foto 44"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/45.webp" alt="Descripción de la foto 45"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/46.webp" alt="Descripción de la foto 46"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/47.webp" alt="Descripción de la foto 47"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/48.webp" alt="Descripción de la foto 48"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/49.webp" alt="Descripción de la foto 49"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/50.webp" alt="Descripción de la foto 50"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/51.webp" alt="Descripción de la foto 51"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/52.webp" alt="Descripción de la foto 52"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/53.webp" alt="Descripción de la foto 53"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/54.webp" alt="Descripción de la foto 54"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/55.webp" alt="Descripción de la foto 55"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/56.webp" alt="Descripción de la foto 56"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/57.webp" alt="Descripción de la foto 57"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/58.webp" alt="Descripción de la foto 58"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/59.webp" alt="Descripción de la foto 59"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/60.webp" alt="Descripción de la foto 60"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/61.webp" alt="Descripción de la foto 61"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/62.webp" alt="Descripción de la foto 62"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/63.webp" alt="Descripción de la foto 63"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/64.webp" alt="Descripción de la foto 64"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/65.webp" alt="Descripción de la foto 65"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/66.webp" alt="Descripción de la foto 66"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/67.webp" alt="Descripción de la foto 67"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/68.webp" alt="Descripción de la foto 68"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/69.webp" alt="Descripción de la foto 69"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/70.webp" alt="Descripción de la foto 70"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/71.webp" alt="Descripción de la foto 71"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/72.webp" alt="Descripción de la foto 72"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/73.webp" alt="Descripción de la foto 73"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/74.webp" alt="Descripción de la foto 74"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/75.webp" alt="Descripción de la foto 75"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/76.webp" alt="Descripción de la foto 76"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/77.webp" alt="Descripción de la foto 77"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/78.webp" alt="Descripción de la foto 78"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/79.webp" alt="Descripción de la foto 79"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/80.webp" alt="Descripción de la foto 80"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/81.webp" alt="Descripción de la foto 81"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/82.webp" alt="Descripción de la foto 82"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/83.webp" alt="Descripción de la foto 83"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/84.webp" alt="Descripción de la foto 84"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/85.webp" alt="Descripción de la foto 85"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/86.webp" alt="Descripción de la foto 86"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/87.webp" alt="Descripción de la foto 87"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/88.webp" alt="Descripción de la foto 88"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/89.webp" alt="Descripción de la foto 89"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/90.webp" alt="Descripción de la foto 90"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/91.webp" alt="Descripción de la foto 91"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/92.webp" alt="Descripción de la foto 92"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+                <div class="collage-item">
+                    <img data-src="assets/fotos/93.webp" alt="Descripción de la foto 93"class="lozad wow animate_animated animate__fadeIn">
+                    <div class="overlay">
+                        <p>💗</p>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <section id="videos" class="content-section">
+            <h2 class="ppp">Nuestros Videos Juntos</h2>
+            <p class="ppp">Mejores Momentos a tu lado</p>
+
+            <div class="collage-container">
+                <div class="video-cn">
+                    <div class="video-ft">
+
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/1.mp4">
+                        </video>
+                    </div>
+
+
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/2.mov" >
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/3.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/4.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/5.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/6.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/7.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/8.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/9.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/10.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/11.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/12.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/13.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/14.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/15.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/16.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/17.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/18.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/19.MOV">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/20.MOV">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/21.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/22.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/23.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/24.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/25.mp4">
+                        </video>
+                    </div>
+                    <div class="video-ft">
+                        <video controls class="lazy-video">
+                            <source data-src="assets/videos/26.mp4">
+                        </video>
+                    </div>
+
+
+
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <section id="musicas" class="content-section">
+            <h2 class="ppp">Músicas que te dedico</h2>
+            <p class="ppp">Cada una de ellas me recuerda a ti</p>
+
+
+            <div class="music-container">
+
+
+                
+
+                <div class="music-card">
+                    <div class="music-image">
+                        <img data-src="assets/fotos/como tu  leon larregui.webp" alt="Portada del álbum"class="lozad wow animate_animated animate__fadeIn">
+                    </div>
+                    <div class="music-info">
+                        <h3>Como tu</h3>
+                        <p>Leon larregui</p>
+                        <p>💗</p>
+                    </div>
+
+                    <div class="music-controls">
+                        <audio controls class="lazy-audio">
+                            <source
+                                data-src="https://ia601505.us.archive.org/35/items/leon-larregui-como-tu_202502/Le%C3%B3n%20Larregui%20-%20Como%20T%C3%BA.mp3"
+                                type="audio/mpeg" type="audio.m4a">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="music-card">
+                    <div class="music-image">
+                        <img data-src="assets/fotos/Cama y Mesa .webp" alt="Portada del álbum"class="lozad wow animate_animated animate__fadeIn">
+                    </div>
+                    <div class="music-info">
+                        <h3>Cama y Mesa</h3>
+                        <p>Roberto Carlos</p>
+                        <p>💗</p>
+
+                    </div>
+                    <div class="music-controls">
+                        <audio controls class="lazy-audio">
+                            <source
+                                data-src="https://ia600600.us.archive.org/35/items/quiero-ser-tu-cancion-desde-principio-a-fin-cama-y-mesa-128kbit-aac/Quiero%20ser%20tu%20canci%C3%B3n%20desde%20principio%20a%20fin%20%E2%81%84%E2%81%84%20Cama%20y%20Mesa%20%28128kbit_AAC%29.mp3"
+                                type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+                <div class="music-card">
+                    <div class="music-image">
+                        <img data-src="assets/fotos/earned it.webp" alt="Portada del álbum"class="lozad wow animate_animated animate__fadeIn">
+                    </div>
+                    <div class="music-info">
+                        <h3>Earned it</h3>
+                        <p>The Weeknd</p>
+                        <p>💗</p>
+                    </div>
+                    <div class="music-controls">
+                        <audio controls class="lazy-audio">
+                            <source
+                                data-src="https://ia601505.us.archive.org/1/items/the-weeknd-earned-it_202502/The%20Weeknd%20-%20Earned%20It.mp3"
+                                type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+
+                <div class="music-card">
+                    <div class="music-image">
+                        <img data-src="assets/fotos/Te Amo y Más .webp" alt="Portada del álbum"class="lozad wow animate_animated animate__fadeIn">
+                    </div>
+                    <div class="music-info">
+                        <h3>Te Amo y Mas</h3>
+                        <p>Diego Luna</p>
+                        <p>💗</p>
+                    </div>
+                    <div class="music-controls">
+                        <audio controls class="lazy-audio">
+                            <source
+                                data-src="https://ia601808.us.archive.org/18/items/te-amo-y-mas-128kbit-aac/Te%20Amo%20y%20M%C3%A1s%20%28128kbit_AAC%29.mp3"
+                                type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="music-card">
+                    <div class="music-image">
+                        <img data-src="assets/fotos/yellow coldplay.webp" alt="Portada del álbum"class="lozad wow animate_animated animate__fadeIn">
+                    </div>
+                    <div class="music-info">
+                        <h3>Yellow</h3>
+                        <p>ColdPlay</p>
+                        <p>💗</p>
+                    </div>
+                    <div class="music-controls">
+                        <audio controls class="lazy-audio">
+                            <source
+                                data-src="https://ia801804.us.archive.org/35/items/coldplay-yellow/Coldplay%20-%20Yellow.mp3"
+                                type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+
+                <div class="music-card">
+                    <div class="music-image">
+                        <img data-src="assets/fotos/labios de cereza.webp" alt="Portada del álbum"class="lozad wow animate_animated animate__fadeIn">
+                    </div>
+                    <div class="music-info">
+                        <h3>Labios De Cereza</h3>
+                        <p>T3R Elemento</p>
+                        <p>💗</p>
+                    </div>
+                    <div class="music-controls">
+                        <audio controls class="lazy-audio">
+                            <source
+                                data-src="https://ia804506.us.archive.org/31/items/labios-de-cereza-2/Labios%20de%20Cereza%202%20.mp3"
+                                type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+
+                <div class="music-card">
+                    <div class="music-image">
+                        <img data-src="assets/fotos/Amor Mio .webp" alt="Portada del álbum"class="lozad wow animate_animated animate__fadeIn">
+                    </div>
+                    <div class="music-info">
+                        <h3>Amor Mio</h3>
+                        <p>Frank Sark</p>
+                        <p>💗</p>
+                    </div>
+                    <div class="music-controls">
+                        <audio controls class="lazy-audio">
+                            <source
+                                data-src="https://ia600808.us.archive.org/8/items/amor-mio-152kbit-opus/Amor%20Mio%20%28152kbit_Opus%29.mp3"
+                                type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+
+                <div class="music-card">
+                    <div class="music-image">
+                        <img data-src="assets/fotos/mon laferete bonita.webp" alt="Portada del álbum"class="lozad wow animate_animated animate__fadeIn">
+                    </div>
+                    <div class="music-info">
+                        <h3>Bonita</h3>
+                        <p>Mon laferete</p>
+                        <p>💗</p>
+                    </div>
+                    <div class="music-controls">
+                        <audio controls class="lazy-audio">
+                            <source
+                                data-src="https://ia601800.us.archive.org/15/items/bonita-mon-laferte-letra-128kbit-aac/Bonita%20-%20Mon%20Laferte%20%28letra%29%20%28128kbit_AAC%29.mp3"
+                                type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+
+                <div class="music-card">
+                    <div class="music-image">
+                        <img data-src="assets/fotos/carla morrison disfruto.webp" alt="Portada del álbum"class="lozad wow animate_animated animate__fadeIn">
+                    </div>
+                    <div class="music-info">
+                        <h3>Disfruto</h3>
+                        <p>Carla Morrison</p>
+                        <p>💗</p>
+                    </div>
+                    <div class="music-controls">
+                        <audio controls class="lazy-audio">
+                            <source
+                                data-src="https://ia600609.us.archive.org/20/items/carla-morrison-disfruto-letra-152kbit-opus_202503/Carla%20Morrison%20-%20Disfruto%20%28letra%29%20%28152kbit_Opus%29.mp3"
+                                type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+
+                <div class="music-card">
+                    <div class="music-image">
+                        <img data-src="assets/fotos/scrop.webp" alt="Portada del álbum"class="lozad wow animate_animated animate__fadeIn">
+                    </div>
+                    <div class="music-info">
+                        <h3>Que estoy loco por ti</h3>
+                        <p>crop</p>
+                        <p>💗</p>
+                    </div>
+                    <div class="music-controls">
+                        <audio controls class="lazy-audio">
+                            <source
+                                data-src="https://ia801404.us.archive.org/22/items/scrop-que-estoy-loco-por-ti.-lyrics-video-album-jenga-128kbit-aac/Scrop%20-%20Que%20estoy%20loco%20por%20ti.%20%28Lyrics%20Video%29%20ALBUM%20-%20JENGA%20%28128kbit_AAC%29.mp3"
+                                type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+
+                <div class="music-card">
+                    <div class="music-image">
+                        <img data-src="assets/fotos/Te regalo carla morrison.webp" alt="Portada del álbum"class="lozad wow animate_animated animate__fadeIn">
+                    </div>
+                    <div class="music-info">
+                        <h3>Te regalo</h3>
+                        <p>Carla morrison</p>
+                        <p>💗</p>
+                    </div>
+                    <div class="music-controls">
+                        <audio controls class="lazy-audio">
+                            <source
+                                data-src="https://ia600705.us.archive.org/29/items/carla-morrison-te-regalo-letra-152kbit-opus/Carla%20Morrison%20-%20Te%20regalo%20%28letra%29%20%28152kbit_Opus%29.mp3"
+                                type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+
+                <div class="music-card">
+                    <div class="music-image">
+                        <img data-src="assets/fotos/eres tu.webp" alt="Portada del álbum"class="lozad wow animate_animated animate__fadeIn">
+                    </div>
+                    <div class="music-info">
+                        <h3>Eres tu</h3>
+                        <p>Paint</p>
+                        <p>💗</p>
+                    </div>
+                    <div class="music-controls">
+                        <audio controls class="lazy-audio">
+                            <source
+                                data-src="https://ia904502.us.archive.org/7/items/eres-tu_202512/Eres%20tú.mp3"
+                                type="audio/mpeg">
+                            Tu navegador no soporta el elemento de audio.
+                        </audio>
+                    </div>
+                </div>
+
+
+            </div> <!-- final -->
+        </section>
+
+        <section id="sorpresas" class="content-section">
+            <h2 class="ppp">Sorpresa</h2>
+            <p class="ppp">¡Prepárate para una sorpresa especial!</p>
+
+            <!-- Contenedor de la sorpresa -->
+            <div class="sorpresa-container">
+                <button onclick="redirigir()" id="sorpresa-btn" class="sorpresa-btn"><i class="ri-star-smile-line"></i>
+                    ¡Haz clic para ver la sorpresa!</button>
+                <div id="sorpresa-content" class="sorpresa-content hidden">
+                    <p>¡Feliz Aniversario Mi Amor Por Este y Muchos Mas💗</p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="script/dashboard.js"></script>
+    <script src="assets/lib/lazy loading (lozad)/dist/lozad.min.js"></script>
+    <script src="assets/lib/lazy loading (lozad)/dist/lozad__initial.js"></script>
+    <script src="assets/lib/wow (wow)/wow.min.js"></script>
+    <script src="assets/lib/wow (wow)/wow.active.js"></script>
+    <script src="script/lazy_video.js"></script>
+    <script src="script/lazy_audio.js"></script>
+</body>
+
+</html>

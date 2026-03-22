@@ -1,0 +1,9 @@
+anclar los archivos "lozad.min.js" y "lozad__initial.js" a tu archivo
+
+luego para imagenes utilizamos
+data-src=""
+
+para div
+data-background-image="url('')"
+
+todos tienen que tener la clase "lozad" para que funcione
